@@ -12,15 +12,9 @@ Receipt Vault helps users track expenses and manage warranties by scanning physi
 
 ## 📱 App Screenshots
 
-### Scanning & Dashboard
-| Splash Screen | Dashboard | AI Scanner |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/splash_screen.png" width="200" alt="Splashscreen" /> | <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> |
-
-### Analysis & Actions
-| Smart Analysis | Store & Warranty | Swipe Actions |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/scanner1.png" width="200" alt="Scanner Analysis" /> | <img src="assets/screenshots/warranty.png" width="200" alt="Warranty Dialog" /> | <img src="assets/screenshots/delete.png" width="200" alt="Swipe to Delete" /> |
+| Dashboard | AI Scanner | Warranty | Swipe Action |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> | <img src="assets/screenshots/warranty.png" width="200" alt="Scanner1" /> | <img src="assets/screenshots/delete.png" width="200" alt="Swipe" /> |
 
 ---
 
@@ -50,6 +44,7 @@ This project follows **Clean Architecture** principles, separating the code into
 * **Native Integration:** `flutter_native_splash` & `flutter_launcher_icons`
 
 ### 📂 Folder Structure
+
 The project adopts a **Feature-First** structure to ensure scalability.
 
 ```text
@@ -70,33 +65,51 @@ lib/
 │           └── screens/   # Scanner Screen & Dialogs
 │
 └── main.dart              # Entry point, Theme, & ProviderScope
-⚙️ Setup & Installation
-Clone the repo:
+```
 
-Bash
+---
 
-git clone [https://github.com/Elshuaib/receipt_vault.git](https://github.com/Elshuaib/receipt_vault.git)
-cd receipt_vault
-Install Dependencies:
+## ⚙️ Setup & Installation
 
-Bash
+1. **Clone the repo:**
 
-flutter pub get
-Generate Database Code: This project uses build_runner for Drift and Riverpod generation.
+   ```bash
+   git clone https://github.com/Elshuaib/receipt_vault.git
+   cd receipt_vault
+   ```
 
-Bash
+2. **Install Dependencies:**
 
-dart run build_runner build --delete-conflicting-outputs
-Run the App:
+   ```bash
+   flutter pub get
+   ```
 
-Bash
+3. **Generate Database Code:**
 
-flutter run
-🧪 Testing
+   This project uses `build_runner` for Drift and Riverpod generation.
+
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+
+4. **Run the App:**
+
+   ```bash
+   flutter run
+   ```
+
+---
+
+## 🧪 Testing
+
 To run the internal unit tests (if applicable):
 
-Bash
-
+```bash
 flutter test
-📄 License
+```
+
+---
+
+## 📄 License
+
 This project is open-source and available under the MIT License.
