@@ -1,0 +1,57 @@
+name: receipt_vault
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 1. State Management
+  flutter_riverpod:
+  
+  # 2. Camera & Files
+  image_picker: 
+  path_provider: 
+  path: 
+  
+  # 3. AI (OCR)
+  google_mlkit_text_recognition: 
+  
+  # 4. Database (The Switch to Drift/SQLite)
+  drift: 
+  sqlite3_flutter_libs: # Bundles SQLite so it works on all phones
+  
+  # 5. UI Utils
+  intl: 
+  flutter_local_notifications:
+  timezone: 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner:
+  drift_dev:
+  flutter_native_splash:
+  flutter_launcher_icons:
+
+flutter:
+  uses-material-design: true
+
+flutter_native_splash:
+  color: "#FFFFFF" 
+  # Ensure you have an icon file at this path, or remove 'image' to just show color
+  image: assets/splash_icon.png 
+  android_12:
+    color: "#FFFFFF"
+    image: assets/splash_icon.png
+  fullscreen: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/app_icon.png"
+  min_sdk_android: 21 # Recommended for modern Android
