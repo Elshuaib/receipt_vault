@@ -11,11 +11,16 @@ Receipt Vault helps users track expenses and manage warranties by scanning physi
 ---
 
 ## 📱 App Screenshots
-| Dashboard | AI Scanner | Swipe Actions | Notifications |
-|:---:|:---:|:---:|:---:|
-| <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> | <img src="assets/screenshots/scanner1.png" width="200" alt="Scanner1" /> | <img src="assets/screenshots/delete.png" width="200" alt="Swipe" /> | <img src="assets/screenshots/store_name.png" width="200" alt="StoreName" /> |
 
+### Scanning & Dashboard
+| Splash Screen | Dashboard | AI Scanner |
+|:---:|:---:|:---:|
+| <img src="assets/screenshots/splash_screen.png" width="200" alt="Splashscreen" /> | <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> |
 
+### Analysis & Actions
+| Smart Analysis | Store & Warranty | Swipe Actions |
+|:---:|:---:|:---:|
+| <img src="assets/screenshots/scanner1.png" width="200" alt="Scanner Analysis" /> | <img src="assets/screenshots/warranty.png" width="200" alt="Warranty Dialog" /> | <img src="assets/screenshots/delete.png" width="200" alt="Swipe to Delete" /> |
 
 ---
 
@@ -44,47 +49,54 @@ This project follows **Clean Architecture** principles, separating the code into
 * **Notifications:** [Flutter Local Notifications](https://pub.dev/packages/flutter_local_notifications)
 * **Native Integration:** `flutter_native_splash` & `flutter_launcher_icons`
 
-### Folder Structure
+### 📂 Folder Structure
+The project adopts a **Feature-First** structure to ensure scalability.
+
+```text
 lib/
-├── core/ # Global utilities (Database, Notification Service)
+├── core/
+│   ├── database/          # Drift (SQLite) schema & connection logic
+│   └── services/          # NotificationService (Local Notifications)
+│
 ├── features/
-│   ├── dashboard/ # UI for listing receipts (Slivers, Dismissibles)
-│   └── scanner/ # Logic for Camera, ML Kit, and Regex parsing 
-│   ├── data/ # Repository Implementation 
-│   └── presentation/ # Controllers & UI 
-└── main.dart # Entry point & ProviderScope
+│   ├── dashboard/         # Feature: The Main List View
+│   │   └── presentation/
+│   │       └── screens/   # Sliver Dashboard & Receipt Cards
+│   │
+│   └── scanner/           # Feature: The Camera & AI Logic
+│       ├── data/          # Repository (Links ML Kit to Database)
+│       └── presentation/
+│           ├── providers/ # Riverpod Controllers (Logic Layer)
+│           └── screens/   # Scanner Screen & Dialogs
+│
+└── main.dart              # Entry point, Theme, & ProviderScope
+⚙️ Setup & Installation
+Clone the repo:
 
-## ⚙️ Setup & Installation
+Bash
 
-1.  **Clone the repo:**
-    ```bash
-    git clone [https://github.com/yourusername/receipt-vault.git](https://github.com/yourusername/receipt-vault.git)
-    cd receipt-vault
-    ```
+git clone [https://github.com/Elshuaib/receipt_vault.git](https://github.com/Elshuaib/receipt_vault.git)
+cd receipt_vault
+Install Dependencies:
 
-2.  **Install Dependencies:**
-    ```bash
-    flutter pub get
-    ```
+Bash
 
-3.  **Generate Database Code:**
-    This project uses `build_runner` for Drift and Riverpod generation.
-    ```bash
-    dart run build_runner build --delete-conflicting-outputs
-    ```
+flutter pub get
+Generate Database Code: This project uses build_runner for Drift and Riverpod generation.
 
-4.  **Run the App:**
-    ```bash
-    flutter run
-    ```
+Bash
 
----
+dart run build_runner build --delete-conflicting-outputs
+Run the App:
 
-## 🧪 Testing
+Bash
 
+flutter run
+🧪 Testing
 To run the internal unit tests (if applicable):
-```bash
-flutter test
 
-## 📄 License
+Bash
+
+flutter test
+📄 License
 This project is open-source and available under the MIT License.
