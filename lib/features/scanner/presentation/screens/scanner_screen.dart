@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart'; // Import this
 import 'package:image_picker/image_picker.dart';
 import '../providers/scanner_provider.dart';
 
@@ -72,8 +73,14 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
 
       try {
         final repo = ref.read(scannerRepositoryProvider);
-        final rawText = await repo.scanImage(photo.path);
-        final detectedName = _extractMerchantName(rawText);
+
+        // 1. Get the FULL OBJECT (with coordinates/size)
+        final RecognizedText recognitionResult = await repo.scanImage(
+          photo.path,
+        );
+
+        // 2. Use the new Size-Based Logic
+        final detectedName = _extractMerchantName(recognitionResult);
 
         if (!mounted) return;
         setState(() => _isScanning = false);
@@ -86,6 +93,75 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         ).showSnackBar(SnackBar(content: Text("Error: $e")));
       }
     }
+  }
+
+  // --- NEW LOGIC: DETECT BY SIZE & POSITION ---
+  String _extractMerchantName(RecognizedText result) {
+    // 1. Flatten all lines into a single list
+    List<TextLine> allLines = [];
+    for (var block in result.blocks) {
+      allLines.addAll(block.lines);
+    }
+
+    if (allLines.isEmpty) return "Scanned Receipt";
+
+    // 2. Filter: Only look at the TOP 50% of the receipt.
+    // (Store names are rarely at the bottom)
+    // We roughly estimate the "bottom" by looking at the last line's position.
+    double maxTop = 0;
+    for (var line in allLines) {
+      if (line.boundingBox.top > maxTop) maxTop = line.boundingBox.top;
+    }
+    double cutoff = maxTop * 0.5; // Top 50%
+
+    var topLines = allLines
+        .where((line) => line.boundingBox.top < cutoff)
+        .toList();
+
+    // 3. Sort by HEIGHT (Largest Text First)
+    // The tallest bounding box usually means the biggest font.
+    topLines.sort(
+      (a, b) => b.boundingBox.height.compareTo(a.boundingBox.height),
+    );
+
+    // 4. Pick the first one that isn't on the Ignore List
+    final ignoreWords = [
+      'welcome',
+      'receipt',
+      'invoice',
+      'copy',
+      'merchant',
+      'transaction',
+      'sale',
+      'tax',
+      'tel:',
+      'ph:',
+      'date',
+      'total',
+    ];
+
+    for (var line in topLines) {
+      String text = line.text.trim();
+      String lower = text.toLowerCase();
+
+      // Skip very short lines (garbage)
+      if (text.length < 3) continue;
+
+      // Skip lines containing ignore words
+      bool isIgnored = false;
+      for (final word in ignoreWords) {
+        if (lower.contains(word)) {
+          isIgnored = true;
+          break;
+        }
+      }
+
+      if (!isIgnored) {
+        return text; // Return the largest, valid text found!
+      }
+    }
+
+    return "Scanned Receipt"; // Fallback
   }
 
   void _showConfirmationDialog(String imagePath, String initialName) async {
@@ -165,42 +241,5 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         );
       },
     );
-  }
-
-  String _extractMerchantName(String rawText) {
-    final lines = rawText.split('\n');
-    final ignoreWords = [
-      'welcome',
-      'receipt',
-      'invoice',
-      'copy',
-      'merchant',
-      'transaction',
-      'sale',
-      'tax',
-      'tel:',
-      'ph:',
-      'date',
-    ];
-
-    for (int i = 0; i < lines.length && i < 5; i++) {
-      String line = lines[i].trim();
-      if (line.length < 3) continue;
-
-      String lower = line.toLowerCase();
-      bool isIgnored = false;
-
-      for (final word in ignoreWords) {
-        if (lower.contains(word)) {
-          isIgnored = true;
-          break;
-        }
-      }
-
-      if (!isIgnored) {
-        return line;
-      }
-    }
-    return "Scanned Receipt";
   }
 }

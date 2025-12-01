@@ -32,7 +32,9 @@ class ScannerController extends AsyncNotifier<void> {
     state = await AsyncValue.guard(() async {
       final repo = ref.read(scannerRepositoryProvider);
 
-      final rawText = await repo.scanImage(imagePath);
+      // FIX: Get the object, then extract the .text property
+      final recognitionResult = await repo.scanImage(imagePath);
+      final rawText = recognitionResult.text;
 
       // LOGIC RESTORED: Strict regex for standard receipts (e.g., 10.99)
       final RegExp pricePattern = RegExp(r'\d+\.\d{2}');

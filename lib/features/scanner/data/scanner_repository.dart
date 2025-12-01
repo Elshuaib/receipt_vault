@@ -13,11 +13,11 @@ class ScannerRepository {
 
   ScannerRepository(this._db);
 
-  Future<String> scanImage(String imagePath) async {
+  Future<RecognizedText> scanImage(String imagePath) async {
     final inputImage = InputImage.fromFilePath(imagePath);
     try {
       final recognizedText = await _recognizer.processImage(inputImage);
-      return recognizedText.text;
+      return recognizedText;
     } catch (e) {
       throw Exception('AI Scan Failed: $e');
     }

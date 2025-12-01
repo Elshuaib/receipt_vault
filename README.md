@@ -13,15 +13,15 @@ Receipt Vault helps users track expenses and manage warranties by scanning physi
 ## 📱 App Screenshots
 | Dashboard | AI Scanner | Swipe Actions | Notifications |
 |:---:|:---:|:---:|:---:|
-| <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> | <img src="assets/screenshots/scanner1.png" width="200" alt="Scanner1" | <img src="assets/screenshots/delete.png" width="200" alt="Swipe" /> | <img src="assets/screenshots/store_name.png" width="200" alt="StoreName" /> |
+| <img src="assets/screenshots/dashboard.png" width="200" alt="Dashboard" /> | <img src="assets/screenshots/scanner.png" width="200" alt="Scanner" /> | <img src="assets/screenshots/scanner1.png" width="200" alt="Scanner1" /> | <img src="assets/screenshots/delete.png" width="200" alt="Swipe" /> | <img src="assets/screenshots/store_name.png" width="200" alt="StoreName" /> |
 
-*(Note: Replace the paths above with actual screenshots of your app)*
+
 
 ---
 
 ## 🚀 Key Features
 
-* **🧠 Smart Store Detection:** Uses Google ML Kit to scan receipts and intelligently filters out generic headers (e.g., "Welcome", "Tax Invoice") to auto-detect the Merchant Name.
+* **🧠 Smart Store Detection:** Analyzes the bounding box geometry of scanned text to identify the Merchant Name based on font size and position. It prioritizes the largest text in the header region while filtering out generic labels.
 * **💲 Auto-Price Extraction:** Utilizes strict Regex patterns to identify the total amount from messy OCR text data.
 * **🔔 Warranty Reminders:** Users can attach a warranty expiry date to any receipt. The app schedules a local notification to alert the user 24 hours before expiration.
 * **📂 Offline-First Architecture:** All data is persisted locally using **Drift (SQLite)**, ensuring the app works perfectly without an internet connection.
@@ -86,5 +86,5 @@ To run the internal unit tests (if applicable):
 ```bash
 flutter test
 
-📄 License
+## 📄 License
 This project is open-source and available under the MIT License.

@@ -6,16 +6,12 @@ import 'core/services/notification_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Notifications
   final notifService = NotificationService();
   await notifService.init();
 
   await notifService.requestPermissions();
 
-  runApp(
-    // You MUST wrap the app in ProviderScope for Riverpod to work
-    const ProviderScope(child: MyApp()),
-  );
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {

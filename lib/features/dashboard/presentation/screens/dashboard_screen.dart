@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:receipt_vault/core/services/notification_service.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../scanner/presentation/providers/scanner_provider.dart';
 import '../../../scanner/presentation/screens/scanner_screen.dart';
@@ -38,16 +37,6 @@ class DashboardScreen extends ConsumerWidget {
                 expandedHeight: 200.0,
                 floating: false,
                 pinned: true,
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.notifications_active),
-                    onPressed: () async {
-                      final service = NotificationService();
-                      await service.init();
-                      await service.showInstantNotification();
-                    },
-                  ),
-                ],
                 flexibleSpace: FlexibleSpaceBar(
                   titlePadding: const EdgeInsetsDirectional.only(
                     start: 16.0,
@@ -162,7 +151,6 @@ class ReceiptCard extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              // DOLLAR FIX
               NumberFormat.currency(symbol: '\$').format(receipt.totalAmount),
               style: TextStyle(
                 fontWeight: FontWeight.bold,

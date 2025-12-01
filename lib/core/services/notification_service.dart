@@ -6,7 +6,6 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
-  // 1. Initialize
   Future<void> init() async {
     tz.initializeTimeZones();
     const androidSettings = AndroidInitializationSettings(
@@ -20,7 +19,6 @@ class NotificationService {
     await _plugin.initialize(initSettings);
   }
 
-  // 2. Request Permissions (Required for Android 13+)
   Future<bool> requestPermissions() async {
     final bool? granted = await _plugin
         .resolvePlatformSpecificImplementation<
@@ -30,7 +28,6 @@ class NotificationService {
     return granted ?? false;
   }
 
-  // 3. Schedule Logic
   Future<void> scheduleWarrantyReminder({
     required int id,
     required String merchantName,
@@ -54,24 +51,6 @@ class NotificationService {
       tz.TZDateTime.from(reminderDate, tz.local),
       notificationDetails,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    );
-  }
-
-  // 4. INSTANT TEST NOTIFICATION (This was missing!)
-  Future<void> showInstantNotification() async {
-    const androidDetails = AndroidNotificationDetails(
-      'warranty_channel',
-      'Warranty Reminders',
-      importance: Importance.max,
-      priority: Priority.high,
-    );
-    const details = NotificationDetails(android: androidDetails);
-
-    await _plugin.show(
-      0, // ID (0 for test)
-      'Test Notification',
-      'If you see this, notifications are working!',
-      details,
     );
   }
 }
